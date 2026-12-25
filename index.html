@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert length, weight, temperature, area, speed and time units.">
+  <title>Unit Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <h1>Unit Converter</h1>
+      <button type="button" id="theme-button" class="button">Dark mode</button>
+    </header>
+
+    <section class="card" aria-label="Converter">
+      <!-- Radio buttons let keyboard users change category with the arrow keys -->
+      <fieldset class="categories">
+        <legend>Category</legend>
+        <label><input type="radio" name="category" value="length" checked><span>Length</span></label>
+        <label><input type="radio" name="category" value="weight"><span>Weight</span></label>
+        <label><input type="radio" name="category" value="temperature"><span>Temperature</span></label>
+        <label><input type="radio" name="category" value="area"><span>Area</span></label>
+        <label><input type="radio" name="category" value="speed"><span>Speed</span></label>
+        <label><input type="radio" name="category" value="time"><span>Time</span></label>
+      </fieldset>
+
+      <div class="field">
+        <label for="value-input">Value</label>
+        <input type="number" id="value-input" value="1" step="any" autocomplete="off" aria-describedby="message">
+        <p id="message" class="message" role="status"></p>
+      </div>
+
+      <!-- The options are added by script.js, because they depend on the category -->
+      <div class="units">
+        <div class="field">
+          <label for="from-select">From</label>
+          <select id="from-select"></select>
+        </div>
+        <button type="button" id="swap-button" class="button swap" aria-label="Swap units" title="Swap units">⇄</button>
+        <div class="field">
+          <label for="to-select">To</label>
+          <select id="to-select"></select>
+        </div>
+      </div>
+
+      <div class="result">
+        <h2>Result</h2>
+        <output id="result" for="value-input from-select to-select"></output>
+        <p id="formula"></p>
+        <button type="button" id="copy-button" class="button primary">Copy result</button>
+        <p id="copy-status" class="copy-status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="history-title">
+      <div class="header">
+        <h2 id="history-title">Recent conversions</h2>
+        <button type="button" id="clear-button" class="button">Clear</button>
+      </div>
+      <p id="history-empty">Your last 5 conversions will appear here.</p>
+      <ol id="history-list"></ol>
+    </section>
+  </main>
+
+  <noscript>Please turn on JavaScript to use the converter.</noscript>
+  <script src="script.js"></script>
+</body>
+</html>

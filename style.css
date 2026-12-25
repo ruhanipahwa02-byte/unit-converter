@@ -1,0 +1,263 @@
+/* All colours live here, so dark mode only has to change these values */
+:root {
+  color-scheme: light;
+  --background: #eaf0ee;
+  --card: #ffffff;
+  --panel: #f1f6f4;
+  --text: #16211f;
+  --muted: #51605d;
+  --border: #768683;
+  --accent: #0b6b5d;
+  --on-accent: #ffffff;
+  --error: #b3261e;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101716;
+  --card: #1a2422;
+  --panel: #22302d;
+  --text: #e8efed;
+  --muted: #a9b8b4;
+  --border: #7a8d88;
+  --accent: #5fd0b9;
+  --on-accent: #0b1a17;
+  --error: #ffb4ab;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1rem; }
+
+/* ---------- Layout ---------- */
+
+.page {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.card {
+  display: grid;
+  gap: 1.25rem;
+  /* minmax(0, ...) stops long content from stretching the card on phones */
+  grid-template-columns: minmax(0, 1fr);
+  padding: 1.25rem;
+  background: var(--card);
+  border-radius: 1rem;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.08);
+}
+
+/* ---------- Category buttons ---------- */
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.categories legend,
+.field label {
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.categories label {
+  position: relative;
+}
+
+/* The real radio is invisible but still there, so the keyboard still works */
+.categories input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.categories span {
+  display: block;
+  padding: 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  text-align: center;
+}
+
+.categories input:checked + span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+/* ---------- Inputs and buttons ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  font: inherit;
+}
+
+.field input {
+  font-size: 1.35rem;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.message {
+  min-height: 1.5rem; /* keeps the space, so the page does not jump */
+  margin-top: 0.25rem;
+  color: var(--error);
+}
+
+.units {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.swap {
+  justify-self: center;
+  width: 3rem;
+  padding: 0;
+  font-size: 1.25rem;
+  transform: rotate(90deg); /* on phones the dropdowns are stacked */
+}
+
+/* A clear outline shows keyboard users where they are */
+:focus-visible,
+.categories input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Result and history ---------- */
+
+.result {
+  padding: 1rem;
+  background: var(--panel);
+  border-radius: 0.75rem;
+}
+
+.result h2,
+#formula,
+#history-empty {
+  color: var(--muted);
+}
+
+#result {
+  display: block;
+  min-height: 3rem;
+  font-size: 2rem;
+  font-weight: 700;
+  overflow-wrap: anywhere; /* very long numbers wrap instead of overflowing */
+}
+
+#formula {
+  min-height: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.copy-status {
+  display: inline-block;
+  margin-left: 0.5rem;
+}
+
+#history-list {
+  margin: 0;
+  padding-left: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+#history-list li {
+  padding: 0.3rem 0;
+}
+
+#history-list:empty {
+  display: none;
+}
+
+/* ---------- Bigger screens ---------- */
+
+@media (min-width: 35rem) {
+  .page { padding: 2.5rem 1rem; }
+  .card { padding: 1.75rem; }
+  .categories { grid-template-columns: repeat(3, 1fr); }
+
+  .units {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .swap { transform: none; }
+}
